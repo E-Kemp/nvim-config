@@ -8,7 +8,7 @@ return {
                 color_overrides = {
                     -- Make all base colours the crust
                     mocha = {
-                        base = "#11111b",
+                        base = "#1e1e2e",
                         mantle = "#11111b",
                         crust = "#11111b",
                     },
