@@ -1,4 +1,8 @@
 -- This plugin is for the bottom status line
+
+-- Max length of the branch name
+Max_Length = 30
+
 return {
     "nvim-lualine/lualine.nvim",
     dependencies = {
@@ -14,16 +18,22 @@ return {
                     {
                         "branch",
                         fmt = function(str)
-                            if string.len(str) > 18 then
-                                return str:sub(1, 14) .. "~..."
+                            if string.len(str) > Max_Length then
+                                return str:sub(1, Max_Length - 4) .. "~..."
                             else
                                 return str
                             end
                         end
-
                     },
-                    "diff",
                     "diagnostics"
+                },
+                lualine_c = { "filename", "diff" },
+                lualine_x = {},
+                lualine_y = {
+                    {
+                        "filetype",
+                        icon_only = true,
+                    }
                 },
             },
         })
