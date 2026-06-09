@@ -1,8 +1,9 @@
 return {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
     build = ":TSUpdate",
     config = function()
-        require("nvim-treesitter.configs").setup({
+        require("nvim-treesitter.config").setup({
             -- A list of parser names, or "all"
             ensure_installed = { "javascript", "typescript", "php", "c", "lua", "vim", "vimdoc", "query" },
             -- Install parsers synchronously (only applied to `ensure_installed`)
