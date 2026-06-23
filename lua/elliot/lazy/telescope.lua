@@ -5,12 +5,13 @@ return {
 
     dependencies = {
         "nvim-lua/plenary.nvim",
-        -- optional but recommended
-        { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+        "nvim-treesitter/nvim-treesitter",
+        "nvim-telescope/telescope-dap.nvim"
     },
 
     config = function()
-        require('telescope').setup({})
+        require('telescope').setup()
+        require('telescope').load_extension('dap')
 
         local builtin = require('telescope.builtin')
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})

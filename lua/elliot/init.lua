@@ -20,17 +20,99 @@ autocmd('LspAttach', {
     end
 })
 
-vim.api.nvim_create_augroup("AutoFormat", {})
+local ok, parsers = pcall(require, "nvim-treesitter.parsers")
+if ok and parsers.ft_to_lang and vim.treesitter and not vim.treesitter.ft_to_lang then
+    vim.treesitter.ft_to_lang = parsers.ft_to_lang
+end
 
-autocmd(
-    "BufWritePost",
-    {
-        pattern = "*.{js,jsx,ts,tsx,mjs,cjs,json}",
-        group = "AutoFormat",
-        callback = function()
-            vim.cmd("silent !npx prettier % --write")
-            vim.cmd("edit")
+-- DAP Configuration!!
+--
+local mason_dap = require("mason-nvim-dap")
+local dap = require("dap")
+local ui = require("dapui")
+local dap_virtual_text = require("nvim-dap-virtual-text")
+
+dap_virtual_text.setup()
+
+mason_dap.setup({
+    ensure_installed = { "php-debug-adapter" },
+    automatic_installation = true,
+    handlers = {
+        function(config)
+            require("mason-nvim-dap").default_setup(config)
         end,
-    }
-)
+    },
+})
 
+dap.adapters.php = {
+    type = "executable",
+    command = "node",
+    args = { vim.fn.stdpath("data") .. '/mason/packages/php-debug-adapter/extension/out/phpDebug.js' }
+}
+
+dap.configurations.php = {
+    {
+        name = "PHP: Listen for Xdebug (port 9000)",
+        type = "php",
+        request = "launch",
+        port = 9000,
+    }
+}
+
+ui.setup({
+    layouts = { {
+        elements = {
+            {
+                id = "scopes",
+                size = 0.75
+            },
+            {
+                id = "breakpoints",
+                size = 0.25
+            }
+        },
+        position = "left",
+        size = 40
+    } }
+})
+
+
+vim.fn.sign_define("DapBreakpoint", { text = "🐞" })
+
+vim.keymap.set('n', '<Leader>bc', function() dap.continue() end, { desc = "Debug continue" })
+vim.keymap.set('n', '<Leader>bo', function() dap.step_over() end, { desc = "Debug step over" })
+vim.keymap.set('n', '<Leader>bi', function() dap.step_into() end, { desc = "Debug step into" })
+vim.keymap.set('n', '<Leader>bu', function() dap.step_out() end, { desc = "Debug step out" })
+vim.keymap.set('n', '<Leader>bb', function() dap.toggle_breakpoint() end, { desc = "Debug toggle breakpoint" })
+vim.keymap.set('n', '<Leader>bs', function() dap.set_breakpoint() end, { desc = "Debug set breakpoint" })
+vim.keymap.set('n', '<Leader>blp',
+    function() dap.set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end,
+    { desc = "Debug set breakpoint w/ message" })
+vim.keymap.set('n', '<Leader>bl', function() dap.run_last() end, { desc = "Debug run last" })
+
+vim.keymap.set('n', '<Leader>be', function()
+    dap.disconnect()
+    dap.close()
+    ui.close()
+end, { desc = "Exit debugger" })
+
+
+
+local widgets = require('dap.ui.widgets')
+vim.keymap.set({ 'n', 'v' }, '<Leader>bh',
+    function() widgets.hover() end, { desc = "Debug widget hover" })
+vim.keymap.set({ 'n', 'v' }, '<Leader>bp',
+    function() widgets.preview() end, { desc = "Debug preview" })
+
+dap.listeners.before.attach.dapui_config = function()
+    ui.open()
+end
+dap.listeners.before.launch.dapui_config = function()
+    ui.open()
+end
+dap.listeners.before.event_terminated.dapui_config = function()
+    ui.close()
+end
+dap.listeners.before.event_exited.dapui_config = function()
+    ui.close()
+end

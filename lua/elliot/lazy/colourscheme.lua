@@ -9,8 +9,8 @@ return {
                     -- Make all base colours the crust
                     mocha = {
                         base = "#1e1e2e",
-                        mantle = "#11111b",
-                        crust = "#11111b",
+                        mantle = "#1e1e2e",
+                        crust = "#1e1e2e",
                     },
                 },
             })

@@ -6,12 +6,13 @@ Max_Length = 30
 return {
     "nvim-lualine/lualine.nvim",
     dependencies = {
+        "catppuccin/nvim",
         "nvim-tree/nvim-web-devicons",
     },
     config = function()
         require("lualine").setup({
             options = {
-                theme = "catppuccin-nvim",
+                theme = "catppuccin-mocha",
             },
             sections = {
                 lualine_b = {
