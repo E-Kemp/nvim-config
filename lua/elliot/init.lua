@@ -20,11 +20,6 @@ autocmd('LspAttach', {
     end
 })
 
-local ok, parsers = pcall(require, "nvim-treesitter.parsers")
-if ok and parsers.ft_to_lang and vim.treesitter and not vim.treesitter.ft_to_lang then
-    vim.treesitter.ft_to_lang = parsers.ft_to_lang
-end
-
 -- DAP Configuration!!
 --
 local mason_dap = require("mason-nvim-dap")
