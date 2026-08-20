@@ -2,10 +2,17 @@ require("elliot.remap")
 require("elliot.set")
 require("elliot.lazy_init")
 
-local autocmd = vim.api.nvim_create_autocmd
+-- nvim-highlight-colors renders swatches instead
+vim.lsp.document_color.enable(false)
 
-autocmd('LspAttach', {
+vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(e)
+        local client = vim.lsp.get_client_by_id(e.data.client_id)
+        if client then
+            -- Forces Neovim 0.12 to strictly use LSP rules for quotes and completion
+            vim.lsp.completion.enable(true, client.id)
+        end
+
         local opts = { buffer = e.buf }
         vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
         vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
@@ -20,8 +27,7 @@ autocmd('LspAttach', {
     end
 })
 
--- DAP Configuration!!
---
+-- DAP Configuration!! --
 local mason_dap = require("mason-nvim-dap")
 local dap = require("dap")
 local ui = require("dapui")
@@ -71,7 +77,6 @@ ui.setup({
     } }
 })
 
-
 vim.fn.sign_define("DapBreakpoint", { text = "🐞" })
 
 vim.keymap.set('n', '<Leader>bc', function() dap.continue() end, { desc = "Debug continue" })
@@ -90,8 +95,6 @@ vim.keymap.set('n', '<Leader>be', function()
     dap.close()
     ui.close()
 end, { desc = "Exit debugger" })
-
-
 
 local widgets = require('dap.ui.widgets')
 vim.keymap.set({ 'n', 'v' }, '<Leader>bh',

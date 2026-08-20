@@ -11,7 +11,6 @@ return {
         "L3MON4D3/LuaSnip",
         "saadparwaiz1/cmp_luasnip",
         "j-hui/fidget.nvim",
-        "themaxmarchuk/tailwindcss-colors.nvim",
     },
 
     config = function()
@@ -56,9 +55,6 @@ return {
                     local lspconfig = require("lspconfig")
                     lspconfig.tailwindcss.setup {
                         capabilities = capabilities,
-                        on_attach = function(_, bufnr)
-                            require("tailwindcss-colors").buf_attach(bufnr)
-                        end
                     }
                 end
             }
@@ -77,7 +73,10 @@ return {
                 { name = 'nvim_lsp' },
             }, {
                 { name = 'buffer' },
-            })
+            }),
+            formatting = {
+						    format = require("nvim-highlight-colors").format
+						}
         })
 
         vim.diagnostic.config({

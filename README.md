@@ -17,6 +17,9 @@ at the same time)
 - All shortcuts are, by default, in `NORMAL` mode, unless it begins with a 
 **bolded** letter, such as **I**`<C-#>` 
 
+> [!NOTE]
+> For my keybinds, `_` denotes nvim's `LEADER` key, which is space.
+
 ### Navigation
 
 - `_pv`: Open explorer (`:Ex`)
@@ -46,7 +49,7 @@ at the same time)
 - `_vd` (vim diagnostic): Open diagnostic
 - `[d`: Diagnostic next
 - `]d`: Diagnostic prev
-- `_vca` (vim code action): **GAP**
+- `_vca` (vim code action): Open diagnostic fixes
 - `_vrr` (vim references): Open references
 - `_vrn` (vim rename): Rename symbol
 - **I**`<C-h>`: Help (Hover definition)
@@ -57,4 +60,13 @@ The following apply when code completion opens:
 - `<C-n>`: Next item
 - `<C-y>`: Confirm current selection
 - `<C-_>`: Complete (**GAP**)
+
+### Debugger (DAP)
+
+This is an incomplete set while I hone in my debugger preferences
+
+- `_bb`: Toggle breakpoint
+- `_bc`: Enter debugger (continue debugger)
+- `_bi`: Step into
+- `_bo`: Step over
 
