@@ -27,6 +27,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 })
 
+-- Prettier autocmd --
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = { "*.js", "*.jsx", "*.ts", "*.tsx", "*.css", "*.less", "*.scss", "*.json", "*.graphql", "*.md", "*.vue", "*.yaml", "*.html" },
+  command = "Prettier",
+})
+
+
 -- DAP Configuration!! --
 local mason_dap = require("mason-nvim-dap")
 local dap = require("dap")
