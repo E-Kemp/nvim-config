@@ -3,16 +3,23 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/mason-org/mason-lspconfig.nvim",
     "https://github.com/j-hui/fidget.nvim",
+    "https://github.com/folke/lazydev.nvim",
 })
 
 require("fidget").setup({})
 
+require("lazydev").setup({
+    library = {
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+    },
+})
+
 vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
-            runtime = { version = "Lua 5.1" },
+            runtime = { version = "LuaJIT" },
             diagnostics = {
-                globals = { "vim", "it", "describe", "before_each", "after_each" },
+                globals = { "it", "describe", "before_each", "after_each" },
             }
         }
     }
