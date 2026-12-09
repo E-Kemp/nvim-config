@@ -19,8 +19,8 @@ dap_virtual_text.setup()
 
 mason_dap.setup({
     ensure_installed = require("elliot.runtimes").installable(
-        { "php", "python" },
-        { php = "node", python = "python3" }
+        { "php" },
+        { php = "node" }
     ),
     automatic_installation = true,
     handlers = {
@@ -47,7 +47,7 @@ dap.configurations.php = {
 
 local DEBUGPY_PORT = 5678
 local DOCKER_APP_ROOT = "/app"
-local debugpy_python = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
+local debugpy_python = vim.fn.expand("~/.local/share/uv/tools/debugpy/bin/python")
 
 dap.adapters.python = function(callback, config)
     if config.request == "attach" then
@@ -64,6 +64,13 @@ dap.configurations.python = {
         request = "launch",
         program = "${file}",
         pythonPath = function()
+            local active_venv = vim.env.VIRTUAL_ENV and vim.env.VIRTUAL_ENV .. "/bin/python"
+            local project_venv = vim.fn.getcwd() .. "/.venv/bin/python"
+            for _, python in ipairs({ active_venv, project_venv }) do
+                if python and vim.fn.executable(python) == 1 then
+                    return python
+                end
+            end
             return vim.fn.exepath("python3")
         end,
     },
