@@ -1,78 +1,78 @@
 vim.pack.add({
-    "https://github.com/mason-org/mason.nvim",
-    "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/mason-org/mason-lspconfig.nvim",
-    "https://github.com/j-hui/fidget.nvim",
-    "https://github.com/folke/lazydev.nvim",
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/mason-org/mason-lspconfig.nvim",
+	"https://github.com/j-hui/fidget.nvim",
+	"https://github.com/folke/lazydev.nvim",
 })
 
 require("fidget").setup({})
 
 require("lazydev").setup({
-    library = {
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-    },
+	library = {
+		{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+	},
 })
 
 vim.lsp.config("lua_ls", {
-    settings = {
-        Lua = {
-            runtime = { version = "LuaJIT" },
-            diagnostics = {
-                globals = { "it", "describe", "before_each", "after_each" },
-            }
-        }
-    }
+	settings = {
+		Lua = {
+			runtime = { version = "LuaJIT" },
+			diagnostics = {
+				globals = { "it", "describe", "before_each", "after_each" },
+			},
+		},
+	},
 })
 
 require("mason").setup()
 local runtime_for = {
-    gopls = "go",
-    ts_ls = "npm",
-    eslint = "npm",
-    pyright = "npm",
-    intelephense = "npm",
+	gopls = "go",
+	ts_ls = "npm",
+	eslint = "npm",
+	pyright = "npm",
+	intelephense = "npm",
 }
 
 require("mason-lspconfig").setup({
-    ensure_installed = require("elliot.runtimes").installable({
-        "lua_ls",
-        "rust_analyzer",
-        "gopls",
-        "ts_ls",
-        "eslint",
-        "pyright",
-        "intelephense",
-    }, runtime_for),
+	ensure_installed = require("elliot.runtimes").installable({
+		"lua_ls",
+		"rust_analyzer",
+		"gopls",
+		"ts_ls",
+		"eslint",
+		"pyright",
+		"intelephense",
+	}, runtime_for),
 })
 
 vim.diagnostic.config({
-    float = {
-        focusable = false,
-        style = "minimal",
-        border = "rounded",
-        source = true,
-        header = "",
-        prefix = "",
-    },
+	float = {
+		focusable = false,
+		style = "minimal",
+		border = "rounded",
+		source = true,
+		header = "",
+		prefix = "",
+	},
 })
 
 -- nvim-highlight-colors renders swatches instead
 vim.lsp.document_color.enable(false)
 
 vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(e)
-        vim.lsp.completion.enable(true, e.data.client_id, e.buf, { autotrigger = true })
+	callback = function(e)
+		vim.lsp.completion.enable(true, e.data.client_id, e.buf, { autotrigger = true })
 
-        local function map(lhs, rhs, desc)
-            vim.keymap.set("n", lhs, rhs, { buffer = e.buf, desc = desc })
-        end
+		local function map(lhs, rhs, desc)
+			vim.keymap.set("n", lhs, rhs, { buffer = e.buf, desc = desc })
+		end
 
-        map("gd", vim.lsp.buf.definition, "Go to definition")
-        map("<leader>vws", vim.lsp.buf.workspace_symbol, "Workspace symbols")
-        map("<leader>vd", vim.diagnostic.open_float, "Show diagnostics")
-        map("<leader>vca", vim.lsp.buf.code_action, "Code action")
-        map("<leader>vrr", vim.lsp.buf.references, "References")
-        map("<leader>vrn", vim.lsp.buf.rename, "Rename symbol")
-    end,
+		map("gd", vim.lsp.buf.definition, "Go to definition")
+		map("<leader>vws", vim.lsp.buf.workspace_symbol, "Workspace symbols")
+		map("<leader>vd", vim.diagnostic.open_float, "Show diagnostics")
+		map("<leader>vca", vim.lsp.buf.code_action, "Code action")
+		map("<leader>vrr", vim.lsp.buf.references, "References")
+		map("<leader>vrn", vim.lsp.buf.rename, "Rename symbol")
+	end,
 })
