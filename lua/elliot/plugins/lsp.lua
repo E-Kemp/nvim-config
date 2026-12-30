@@ -25,12 +25,36 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+vim.lsp.config("basedpyright", {
+	before_init = function(_, config)
+		local candidates = {}
+		if config.root_dir then
+			vim.list_extend(candidates, {
+				config.root_dir .. "/.venv/bin/python",
+				config.root_dir .. "/venv/bin/python",
+			})
+		end
+		if vim.env.VIRTUAL_ENV then
+			table.insert(candidates, vim.env.VIRTUAL_ENV .. "/bin/python")
+		end
+
+		for _, python in ipairs(candidates) do
+			if vim.fn.executable(python) == 1 then
+				config.settings = config.settings or {}
+				config.settings.python = config.settings.python or {}
+				config.settings.python.pythonPath = python
+				return
+			end
+		end
+	end,
+})
+
 require("mason").setup()
 local runtime_for = {
 	gopls = "go",
 	ts_ls = "npm",
 	eslint = "npm",
-	pyright = "npm",
+	basedpyright = "python3",
 	intelephense = "npm",
 }
 
@@ -41,7 +65,7 @@ require("mason-lspconfig").setup({
 		"gopls",
 		"ts_ls",
 		"eslint",
-		"pyright",
+		"basedpyright",
 		"intelephense",
 	}, runtime_for),
 })
